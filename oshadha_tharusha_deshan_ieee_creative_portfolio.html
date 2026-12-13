@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oshadha Tharusha Deshan | Creative Portfolio & IEEE Leadership</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0A0D14',
+                        slateDark: '#111622',
+                        ieeeBlue: '#00629B',
+                        ieeeCyan: '#00B4D8',
+                        awardGold: '#F59E0B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0D14;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        /* Subtle animated background glow */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+        .glass-card {
+            background: rgba(17, 22, 34, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 180, 216, 0.4);
+            box-shadow: 0 12px 32px -8px rgba(0, 98, 155, 0.25);
+        }
+        .award-glow {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(0, 98, 155, 0.14) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0D14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00629B;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-ieeeCyan selection:text-obsidian">
+
+    <!-- Toast Notification for Copy / Actions -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-card border-ieeeCyan/50 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium text-white">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-ieeeCyan"></i>
+            <span id="toast-message">Action completed!</span>
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <header class="fixed top-0 inset-x-0 z-40 glass-card border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ieeeBlue to-ieeeCyan flex items-center justify-center font-display font-extrabold text-white text-lg shadow-lg shadow-ieeeBlue/30 group-hover:scale-105 transition-transform">
+                    OT
+                </div>
+                <div>
+                    <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white block leading-none">Oshadha Tharusha</span>
+                    <span class="text-[11px] uppercase tracking-widest text-ieeeCyan font-semibold">IEEE Creative Portfolio</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#work" class="hover:text-ieeeCyan transition-colors">Selected Work</a>
+                <a href="#leadership" class="hover:text-ieeeCyan transition-colors">IEEE Leadership</a>
+                <a href="#skills" class="hover:text-ieeeCyan transition-colors">Toolkit & Workflow</a>
+                <a href="#contact" class="px-4 py-2 rounded-xl bg-ieeeBlue hover:bg-ieeeCyan hover:text-obsidian text-white font-semibold transition-all shadow-md shadow-ieeeBlue/25">
+                    ExCom Application
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Open Navigation" class="md:hidden p-2.5 rounded-xl bg-white/5 text-slate-200 hover:bg-white/10">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slateDark/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#work" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 font-medium">Selected Work</a>
+            <a href="#leadership" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 font-medium">IEEE Leadership</a>
+            <a href="#skills" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 font-medium">Toolkit & Workflow</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl bg-ieeeBlue text-white font-semibold text-center mt-2">ExCom Application</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-16 sm:pt-40 sm:pb-24 bg-grid-pattern overflow-hidden">
+        <!-- Ambient Radial Gradients -->
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[650px] h-[350px] bg-ieeeBlue/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-40 right-10 w-[300px] h-[300px] bg-ieeeCyan/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Candidacy Pill -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ieeeBlue/20 border border-ieeeCyan/30 text-ieeeCyan text-xs sm:text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-ieeeCyan animate-pulse"></span>
+                    <span>IEEE Sri Lanka Section Executive Committee Applicant • Public Visibility & Media</span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white mb-5 leading-[1.1]">
+                    Oshadha Tharusha <span class="text-transparent bg-clip-text bg-gradient-to-r from-ieeeCyan via-sky-300 to-ieeeBlue">Deshan</span>
+                </h1>
+
+                <p class="font-display font-semibold text-base sm:text-xl text-slate-300 tracking-wide mb-6">
+                    Video Editor <span class="text-ieeeCyan mx-1.5">•</span> Graphic Designer <span class="text-ieeeCyan mx-1.5">•</span> Event Photographer
+                </p>
+
+                <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+                    Turning complex technical initiatives, national hackathons, and flagship IEEE programs into high-impact visual narratives—from rapid-turnaround <span class="text-slate-200 font-medium">"Happening Now"</span> reels to cohesive Sectional branding campaigns.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#work" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-ieeeBlue to-ieeeCyan text-white font-semibold text-base shadow-lg shadow-ieeeBlue/30 hover:shadow-ieeeCyan/40 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5">
+                        <i data-lucide="play-circle" class="w-5 h-5"></i>
+                        <span>View My Work</span>
+                    </a>
+                    <a href="#leadership" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card text-white font-semibold text-base hover:bg-white/10 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5">
+                        <i data-lucide="award" class="w-5 h-5 text-awardGold"></i>
+                        <span>IEEE Leadership & Impact</span>
+                    </a>
+                </div>
+
+                <!-- Quick Stats Bar -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-14 pt-10 border-t border-white/10">
+                    <div class="p-3">
+                        <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">8+</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">Flagship IEEE & AWS Events</div>
+                    </div>
+                    <div class="p-3">
+                        <div class="font-display font-extrabold text-2xl sm:text-3xl text-awardGold">2026</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">Sectional Award Winner</div>
+                    </div>
+                    <div class="p-3">
+                        <div class="font-display font-extrabold text-2xl sm:text-3xl text-ieeeCyan">360°</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">Design, Video & Photo Workflow</div>
+                    </div>
+                    <div class="p-3">
+                        <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">ExCom</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">IEEE CIS UoJ Media Lead</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlight Banner / Sectional Award Callout -->
+    <section class="py-6 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="award-glow rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden">
+                <div class="absolute -right-12 -top-12 w-56 h-56 bg-awardGold/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
+                    <div class="flex items-start sm:items-center gap-5">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-awardGold/20 border border-awardGold/40 flex items-center justify-center shrink-0 text-awardGold shadow-lg shadow-awardGold/10">
+                            <i data-lucide="trophy" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-awardGold mb-1">
+                                <span>IEEE Sri Lanka Section Awards 2026</span>
+                            </div>
+                            <h2 class="font-display font-bold text-xl sm:text-2xl text-white">
+                                Outstanding Chapter Award — Student Branch Category
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base mt-1.5 max-w-3xl leading-relaxed">
+                                Contributed directly to chapter branding, publicity workflows, and multimedia execution as <strong class="text-white">Video Editor (ExCom 2026/2027)</strong> for the <strong class="text-ieeeCyan">IEEE Computational Intelligence Society Student Branch Chapter, University of Jaffna</strong>.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="#work" class="shrink-0 px-5 py-3 rounded-xl bg-awardGold/20 hover:bg-awardGold/30 border border-awardGold/40 text-awardGold font-semibold text-sm transition-colors flex items-center gap-2">
+                        <span>Explore Chapter Work</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Portfolio Gallery -->
+    <section id="work" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-ieeeCyan font-semibold text-sm uppercase tracking-wider">Featured Showcase</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">Selected Creative Works</h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+                        Click any project card to inspect my role, production workflow, and direct links to full video edits, flyers, and photo albums.
+                    </p>
+                </div>
+
+                <!-- Category Filter Tabs -->
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Portfolio Categories">
+                    <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-ieeeBlue text-white shadow-md shadow-ieeeBlue/25">
+                        All Work
+                    </button>
+                    <button data-filter="design" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all glass-card text-slate-300 hover:text-white">
+                        Graphic Design
+                    </button>
+                    <button data-filter="video" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all glass-card text-slate-300 hover:text-white">
+                        Video Editing
+                    </button>
+                    <button data-filter="photography" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all glass-card text-slate-300 hover:text-white">
+                        Event Photography
+                    </button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Cards injected dynamically by JS for clean modal binding -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership & Experience Timeline -->
+    <section id="leadership" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slateDark/40 border-y border-white/5">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-ieeeCyan font-semibold text-sm uppercase tracking-wider">Track Record</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">IEEE & Technical Leadership</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl mx-auto">
+                    Proven reliability across Student Branch Executive Committees, Sectional initiatives, and national technology programs.
+                </p>
+            </div>
+
+            <div class="relative border-l-2 border-ieeeBlue/40 ml-3 sm:ml-6 space-y-10">
+                <!-- Timeline Item 1 -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-ieeeCyan ring-4 ring-obsidian"></span>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-lg bg-ieeeCyan/15 text-ieeeCyan text-xs font-bold">Term 2026 / 2027 • Executive Committee</span>
+                            <span class="text-xs text-awardGold font-semibold flex items-center gap-1">
+                                <i data-lucide="award" class="w-3.5 h-3.5"></i> Outstanding Chapter Award 2026
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-white">Video Editor — IEEE CIS Student Branch Chapter</h3>
+                        <p class="text-sm text-ieeeCyan font-medium mb-3">University of Jaffna</p>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Delegated creative tasks, defined social media branding standards, and oversaw publicity operations. Coordinated event workflows and delivered multimedia coverage for <em>Strategic CV Writing</em>, <em>CISphere Newsletter Release</em>, <em>AI for Efficient Administration</em>, and <em>AWS in a Day</em>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-ieeeBlue ring-4 ring-obsidian"></span>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-lg bg-ieeeBlue/25 text-sky-300 text-xs font-bold">2026 • Sectional Level</span>
+                            <span class="text-xs text-slate-400">IEEE Sri Lanka Section & SLSAC</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-white">Public Visibility Design Team Member — Zone A JamborIEEE 2026</h3>
+                        <p class="text-sm text-ieeeCyan font-medium mb-3">IEEE Sri Lanka Section & Student Activities Committee (SLSAC)</p>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Designed core official promotional assets including registration announcements, merchandise visuals, countdown series, and thank-you flyers. Also actively participated in <strong>IEEE Sri Lanka Section Congress 2026</strong> and <strong>Techverse 2026</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-ieeeBlue ring-4 ring-obsidian"></span>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-lg bg-ieeeBlue/25 text-sky-300 text-xs font-bold">2026 • National Chapter</span>
+                            <span class="text-xs text-slate-400">IEEE CIS Sri Lanka Section Chapter</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-white">Jaffna Event Organizing Committee — MindModels AI & ML Bootcamp</h3>
+                        <p class="text-sm text-ieeeCyan font-medium mb-3">National Level AI & ML Bootcamp</p>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Designed the official event flyer, captured live session photography, and curated the full post-event photo album for this national-level technical bootcamp.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-ieeeBlue ring-4 ring-obsidian"></span>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-lg bg-white/10 text-slate-300 text-xs font-bold">2026 • Flagship Campus & National Events</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-white">Public Visibility & Media Lead across IEEE CS, IEEE SB & AWS UoJ</h3>
+                        <p class="text-sm text-ieeeCyan font-medium mb-3">InnovateX ’26 • IEEE Day 2026 • SLInspire Career Compass • AWS Student Builder Group</p>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Defined event publicity workflows and produced official videos, same-day "Happening Now" reels, after-movies, flyers, and photo albums across major entrepreneurship, career, and cloud-computing initiatives.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Toolkit Section -->
+    <section id="skills" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-ieeeCyan font-semibold text-sm uppercase tracking-wider">Capabilities</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">Creative Toolkit & Workflow</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl mx-auto">
+                    Built for fast-paced IEEE event cycles—where real-time social coverage and cohesive brand identity matter most.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Skill 1 -->
+                <div class="glass-card rounded-2xl p-6 hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-xl bg-ieeeBlue/20 border border-ieeeCyan/30 flex items-center justify-center text-ieeeCyan mb-5">
+                        <i data-lucide="film" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Video Editing & Reels</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Dynamic after-movies, official launch trailers, and rapid-turnaround "Happening Now" vertical reels engineered for high engagement.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">DaVinci Resolve</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">Color Grading</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">Sound Design</span>
+                    </div>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="glass-card rounded-2xl p-6 hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-xl bg-ieeeBlue/20 border border-ieeeCyan/30 flex items-center justify-center text-ieeeCyan mb-5">
+                        <i data-lucide="pen-tool" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Graphic Design & Branding</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        End-to-end event visual identities, countdown campaigns, merchandise mockups, editorial newsletters, and keynote presentation decks.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">Photoshop</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">Illustrator</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">Brand Systems</span>
+                    </div>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="glass-card rounded-2xl p-6 hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-xl bg-ieeeBlue/20 border border-ieeeCyan/30 flex items-center justify-center text-ieeeCyan mb-5">
+                        <i data-lucide="camera" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Event Photography</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Live keynote, workshop, and ceremony coverage with fast post-processing and structured album curation for immediate social release.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">Lightroom</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">Live Coverage</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">Album Curation</span>
+                    </div>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="glass-card rounded-2xl p-6 hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-xl bg-ieeeBlue/20 border border-ieeeCyan/30 flex items-center justify-center text-ieeeCyan mb-5">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Publicity Workflows</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Task delegation, release scheduling, and cross-team coordination ensuring every campaign milestone ships on time with zero friction.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">Campaign Ops</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">Team Delegation</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">IEEE Guidelines</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Application Footer -->
+    <footer id="contact" class="pt-16 pb-12 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-slateDark/60">
+        <div class="max-w-5xl mx-auto">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden mb-12">
+                <div class="absolute inset-0 bg-gradient-to-br from-ieeeBlue/20 via-transparent to-ieeeCyan/10 pointer-events-none"></div>
+                <div class="relative z-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-ieeeCyan/15 text-ieeeCyan text-xs font-bold uppercase tracking-wider mb-4">
+                        Ready for the Sri Lanka Section ExCom
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mb-4">
+                        Let’s Elevate IEEE Sri Lanka Section’s Visual Identity
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+                        Having already contributed to Zone A JamborIEEE 2026 and led award-winning Student Branch media operations, I am ready to bring reliable, high-caliber creative execution to the Sectional Executive Committee.
+                    </p>
+
+                    <!-- Action & Social Links -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                        <!-- TIP: Replace href="#" below with your actual Google Drive Master Portfolio Folder URL -->
+                        <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-ieeeBlue to-ieeeCyan text-white font-semibold text-sm shadow-lg shadow-ieeeBlue/25 hover:opacity-95 transition-all flex items-center gap-2">
+                            <i data-lucide="folder-open" class="w-4 h-4"></i>
+                            <span>Master Google Drive Portfolio</span>
+                        </a>
+
+                        <button id="download-summary-btn" class="px-6 py-3.5 rounded-xl glass-card hover:bg-white/10 text-white font-semibold text-sm transition-all flex items-center gap-2">
+                            <i data-lucide="file-text" class="w-4 h-4 text-awardGold"></i>
+                            <span>Copy ExCom Bio Summary</span>
+                        </button>
+                    </div>
+
+                    <!-- Social / Contact Pills -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 mt-8 pt-8 border-t border-white/10 text-sm">
+                        <button onclick="copyToClipboard('oshadha.tharusha@ieee.org', 'Email address copied to clipboard!')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-ieeeCyan"></i>
+                            <span>oshadha.tharusha@ieee.org</span>
+                        </button>
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors flex items-center gap-2">
+                            <i data-lucide="linkedin" class="w-4 h-4 text-ieeeCyan"></i>
+                            <span>LinkedIn Profile</span>
+                        </a>
+                        <a href="https://www.behance.net" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors flex items-center gap-2">
+                            <i data-lucide="palette" class="w-4 h-4 text-ieeeCyan"></i>
+                            <span>Behance / Showreel</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 Oshadha Tharusha Deshan. Built for IEEE Sri Lanka Section ExCom Candidacy.</p>
+                <p>University of Jaffna • IEEE Computational Intelligence Society</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-obsidian/85 backdrop-blur-md">
+        <div class="glass-card border-white/15 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-fadeIn">
+            <!-- Modal Top Banner -->
+            <div id="modal-banner" class="h-44 sm:h-52 w-full relative flex items-end p-6 sm:p-8">
+                <button id="close-modal-btn" aria-label="Close modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-obsidian/60 hover:bg-obsidian text-white flex items-center justify-center backdrop-blur-md border border-white/10 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="relative z-10">
+                    <span id="modal-category-badge" class="inline-block px-3 py-1 rounded-lg bg-obsidian/70 backdrop-blur-md text-ieeeCyan text-xs font-bold uppercase tracking-wider mb-2 border border-white/10">
+                        Category
+                    </span>
+                    <h3 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight">
+                        Project Title
+                    </h3>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-white/[0.03] border border-white/5">
+                    <div>
+                        <span class="text-xs uppercase tracking-wider text-slate-400 block">Organization</span>
+                        <span id="modal-org" class="text-sm font-semibold text-white mt-0.5 block">IEEE Entity</span>
+                    </div>
+                    <div>
+                        <span class="text-xs uppercase tracking-wider text-slate-400 block">My Role</span>
+                        <span id="modal-role" class="text-sm font-semibold text-ieeeCyan mt-0.5 block">Role</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Execution & Impact</h4>
+                    <p id="modal-description" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Description goes here.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2.5">Tools & Deliverables</h4>
+                    <div id="modal-tools" class="flex flex-wrap gap-2">
+                        <!-- Tools injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- Action CTA inside Modal -->
+                <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <a id="modal-drive-link" href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto flex-1 px-6 py-3.5 rounded-xl bg-gradient-to-r from-ieeeBlue to-ieeeCyan text-white font-semibold text-sm text-center shadow-lg shadow-ieeeBlue/25 hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        <span>Watch Video / View Full Album on Drive</span>
+                    </a>
+                    <button id="modal-done-btn" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-medium text-sm transition-colors">
+                        Close Preview
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        /**
+         * PORTFOLIO DATA
+         * Tip for Oshadha: Simply replace the `driveUrl` values below with your actual
+         * Google Drive folder links or YouTube video URLs whenever you're ready!
+         */
+        const projects = [
+            {
+                id: 'zone-a-jamborieee',
+                title: 'Zone A JamborIEEE 2026',
+                org: 'IEEE Sri Lanka Section & SLSAC',
+                role: 'Designing Team Member — Public Visibility',
+                categories: ['design'],
+                categoryLabel: 'Graphic Design',
+                gradient: 'from-sky-600 via-ieeeBlue to-indigo-950',
+                icon: 'layout-template',
+                badgeText: 'Sectional Event',
+                summary: 'Official registration, merchandise, countdown, and thank-you flyer suite for Zone A JamborIEEE.',
+                description: 'Operated as a core designer on the Public Visibility team for Zone A JamborIEEE 2026 under the IEEE Sri Lanka Section and SLSAC. Conceptualized and delivered high-converting promotional assets including registration announcements, official merchandise layouts, countdown graphics, and post-event thank-you flyers.',
+                tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Sectional Brand Guidelines', 'Campaign Flyers'],
+                driveUrl: 'https://drive.google.com' // Replace with your Zone A JamborIEEE Drive link
+            },
+            {
+                id: 'ieee-day-2026',
+                title: 'IEEE Day 2026 Official Video',
+                org: 'IEEE Student Branch, University of Jaffna',
+                role: 'Organizing Committee — Public Visibility Team',
+                categories: ['video'],
+                categoryLabel: 'Video Editing',
+                gradient: 'from-cyan-600 via-ieeeBlue to-slate-900',
+                icon: 'clapperboard',
+                badgeText: 'Flagship Video',
+                summary: 'Official flagship promotional and celebration video produced for IEEE Day 2026 at UoJ.',
+                description: 'Directed, edited, and delivered the official IEEE Day 2026 video for the IEEE Student Branch at the University of Jaffna. Blended energetic pacing, motion typography, and community highlights to celebrate engineering innovation across campus.',
+                tools: ['DaVinci Resolve', 'Motion Typography', 'Sound Design', 'Color Grading'],
+                driveUrl: 'https://drive.google.com' // Replace with your IEEE Day Video YouTube/Drive link
+            },
+            {
+                id: 'innovatex-26',
+                title: 'InnovateX ’26 After-Movie & Live Reels',
+                org: 'IEEE Computer Society, University of Jaffna',
+                role: 'Public Visibility Team Member',
+                categories: ['video', 'photography'],
+                categoryLabel: 'Video & Photography',
+                gradient: 'from-blue-600 via-indigo-800 to-slate-950',
+                icon: 'zap',
+                badgeText: 'Rapid Turnaround',
+                summary: 'Defined overall publicity workflow, same-day "Happening Now" reels, official after-movie, and full album.',
+                description: 'Architected the end-to-end event publicity workflow for the InnovateX ’26 Entrepreneurship Bootcamp & Startup Pitching Challenge. Produced rapid-turnaround "Happening Now" reels during live pitching rounds, edited the official after-movie, and curated the complete event photo album.',
+                tools: ['DaVinci Resolve', 'Same-Day Reels', 'Adobe Lightroom', 'Workflow Management'],
+                driveUrl: 'https://drive.google.com' // Replace with your InnovateX Drive link
+            },
+            {
+                id: 'mindmodels-bootcamp',
+                title: 'MindModels National AI & ML Bootcamp',
+                org: 'IEEE CIS Sri Lanka Section Chapter',
+                role: 'Jaffna Event Organizing Committee',
+                categories: ['design', 'photography'],
+                categoryLabel: 'Design & Photography',
+                gradient: 'from-amber-600/80 via-ieeeBlue to-slate-950',
+                icon: 'cpu',
+                badgeText: 'National Chapter',
+                summary: 'Official event flyer design, live workshop photography, and full post-event album curation.',
+                description: 'Served on the Jaffna Event Organizing Committee for the MindModels National Level AI and ML Bootcamp organized by the IEEE CIS Sri Lanka Section Chapter. Designed the official promotional flyer, captured live technical sessions, and edited the complete photo album.',
+                tools: ['Adobe Photoshop', 'Event Photography', 'Adobe Lightroom', 'National Branding'],
+                driveUrl: 'https://drive.google.com' // Replace with your MindModels Drive link
+            },
+            {
+                id: 'slinspire-career-compass',
+                title: 'SLInspire Career Compass — UoJ Session',
+                org: 'National Project — IEEE Sri Lanka',
+                role: 'Public & Visibility Volunteer',
+                categories: ['video'],
+                categoryLabel: 'Video Editing',
+                gradient: 'from-teal-600 via-ieeeBlue to-slate-900',
+                icon: 'compass',
+                badgeText: 'National Project',
+                summary: 'Produced real-time "Happening Now" social edits and the official UoJ session after-movie.',
+                description: 'Represented the University of Jaffna session for the national SLInspire Career Compass initiative. Filmed key career mentorship moments, edited instant "Happening Now" updates for live social reach, and produced the official recap after-movie.',
+                tools: ['DaVinci Resolve', 'Vertical Reels', 'Event Cinematography'],
+                driveUrl: 'https://drive.google.com' // Replace with your SLInspire Drive link
+            },
+            {
+                id: 'aws-in-a-day',
+                title: 'AWS in a Day: First Login to Deployment',
+                org: 'AWS Cloud Club UoJ & IEEE CIS UoJ',
+                role: 'Video Editor & Media Lead (ExCom)',
+                categories: ['design', 'video', 'photography'],
+                categoryLabel: '360° Media Production',
+                gradient: 'from-orange-500/80 via-slate-800 to-ieeeBlue',
+                icon: 'cloud',
+                badgeText: 'Joint Flagship',
+                summary: 'Presentation decks, thank-you flyer, live event photography, and full recap video edit.',
+                description: 'Executed complete visual coverage for a hands-on, full-day cloud workshop organized jointly by the AWS Cloud Club at the University of Jaffna and the IEEE CIS Student Branch Chapter. Designed keynote presentation slides and appreciation flyers alongside full video and photo coverage.',
+                tools: ['Presentation Design', 'DaVinci Resolve', 'Event Photography', 'Flyer Design'],
+                driveUrl: 'https://drive.google.com' // Replace with your AWS in a Day Drive link
+            },
+            {
+                id: 'cisphere-cv-writing',
+                title: 'CISphere Newsletter & Strategic CV Series',
+                org: 'IEEE CIS Student Branch Chapter, UoJ',
+                role: 'Editorial Team & ExCom Video Editor',
+                categories: ['design', 'photography'],
+                categoryLabel: 'Editorial & Design',
+                gradient: 'from-amber-500/70 via-ieeeBlue to-indigo-950',
+                icon: 'award',
+                badgeText: 'Award-Winning Chapter',
+                summary: 'Editorial workflows, presentation slides, ceremony photography, and full chapter photo albums.',
+                description: 'Part of the core operations that secured the IEEE Sri Lanka Section Outstanding Chapter Award 2026. Served on the Editorial Team for the CISphere Newsletter release ceremony and coordinated slides, photography, and albums for the 3-session Strategic CV Writing program and AI Administration workshops.',
+                tools: ['Editorial Layout', 'Presentation Decks', 'Adobe Lightroom', 'Event Operations'],
+                driveUrl: 'https://drive.google.com' // Replace with your CIS UoJ Drive link
+            },
+            {
+                id: 'section-congress-techverse',
+                title: 'Section Congress & Techverse 2026',
+                org: 'IEEE Sri Lanka Section',
+                role: 'Delegate & Visual Coverage',
+                categories: ['photography'],
+                categoryLabel: 'Event Photography',
+                gradient: 'from-sky-500 via-blue-900 to-obsidian',
+                icon: 'aperture',
+                badgeText: 'Sectional Immersion',
+                summary: 'Active participation and visual documentation across IEEE Sri Lanka Section Congress & Techverse 2026.',
+                description: 'Immersed in island-wide IEEE networking, leadership tracks, and technical showcases at the IEEE Sri Lanka Section Congress 2026, Techverse 2026, Yarl Insight, and AWS Community Day Sri Lanka 2026—bringing national-level visual standards back to every project.',
+                tools: ['Event Photography', 'Visual Storytelling', 'Sectional Networking'],
+                driveUrl: 'https://drive.google.com' // Replace with your Congress/Techverse Drive link
+            }
+        ];
+
+        const grid = document.getElementById('portfolio-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('project-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalDoneBtn = document.getElementById('modal-done-btn');
+
+        // Render Portfolio Cards
+        function renderProjects(filter = 'all') {
+            grid.innerHTML = '';
+            const filtered = filter === 'all' 
+                ? projects 
+                : projects.filter(p => p.categories.includes(filter));
+
+            filtered.forEach(project => {
+                const card = document.createElement('article');
+                card.className = 'glass-card rounded-3xl overflow-hidden flex flex-col justify-between group cursor-pointer transition-all duration-300 hover:-translate-y-1.5';
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('role', 'button');
+                card.setAttribute('aria-label', `View details for ${project.title}`);
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Stylized Visual Mockup Header -->
+                        <div class="h-48 w-full bg-gradient-to-br ${project.gradient} p-6 relative overflow-hidden flex flex-col justify-between">
+                            <div class="absolute -right-6 -bottom-6 opacity-15 group-hover:scale-110 group-hover:opacity-25 transition-all duration-500">
+                                <i data-lucide="${project.icon}" class="w-36 h-36 text-white"></i>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 relative z-10">
+                                <span class="px-3 py-1 rounded-lg bg-obsidian/60 backdrop-blur-md text-white text-xs font-semibold border border-white/10">
+                                    ${project.categoryLabel}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider">
+                                    ${project.badgeText}
+                                </span>
+                            </div>
+                            <div class="relative z-10">
+                                <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center text-white border border-white/20">
+                                    <i data-lucide="${project.icon}" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-6">
+                            <div class="text-xs font-semibold text-ieeeCyan mb-1.5">${project.org}</div>
+                            <h3 class="font-display font-bold text-xl text-white group-hover:text-ieeeCyan transition-colors mb-2.5">
+                                ${project.title}
+                            </h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                ${project.summary}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between text-xs font-semibold text-slate-300 border-t border-white/5 mt-2">
+                        <span class="truncate max-w-[70%] text-slate-400">${project.role}</span>
+                        <span class="text-ieeeCyan flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Inspect <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => openModal(project));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openModal(project);
+                    }
+                });
+
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        // Open Project Modal
+        function openModal(project) {
+            const banner = document.getElementById('modal-banner');
+            banner.className = `h-44 sm:h-52 w-full relative flex items-end p-6 sm:p-8 bg-gradient-to-br ${project.gradient}`;
+            
+            document.getElementById('modal-category-badge').textContent = project.categoryLabel;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-org').textContent = project.org;
+            document.getElementById('modal-role').textContent = project.role;
+            document.getElementById('modal-description').textContent = project.description;
+            document.getElementById('modal-drive-link').href = project.driveUrl;
+
+            const toolsContainer = document.getElementById('modal-tools');
+            toolsContainer.innerHTML = project.tools.map(tool => 
+                `<span class="px-3 py-1.5 rounded-xl bg-ieeeBlue/20 border border-ieeeCyan/25 text-sky-200 text-xs font-medium">${tool}</span>`
+            ).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        // Close Modal
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modalDoneBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Category Filter Logic
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-ieeeBlue', 'text-white', 'shadow-md', 'shadow-ieeeBlue/25');
+                    b.classList.add('glass-card', 'text-slate-300');
+                });
+                btn.classList.add('active', 'bg-ieeeBlue', 'text-white', 'shadow-md', 'shadow-ieeeBlue/25');
+                btn.classList.remove('glass-card', 'text-slate-300');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Toast Helper & Clipboard Copy
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        function copyToClipboard(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('Could not copy automatically.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Copy ExCom Bio Summary Button
+        document.getElementById('download-summary-btn').addEventListener('click', () => {
+            const bioSummary = `Oshadha Tharusha Deshan — Video Editor, Graphic Designer & Event Photographer. ExCom Video Editor at IEEE CIS Student Branch Chapter, University of Jaffna (2026 Outstanding Chapter Award Winner). Public Visibility Designer for Zone A JamborIEEE 2026 (IEEE Sri Lanka Section & SLSAC), InnovateX '26, IEEE Day 2026, SLInspire Career Compass, and MindModels National AI & ML Bootcamp.`;
+            copyToClipboard(bioSummary, 'ExCom Bio Summary copied to clipboard!');
+        });
+
+        // Initial Render
+        renderProjects('all');
+    </script>
+</body>
+</html>
