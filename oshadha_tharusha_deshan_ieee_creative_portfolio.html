@@ -488,6 +488,7 @@
 
             <!-- Modal Body -->
             <div class="p-6 sm:p-8 space-y-6">
+                <!-- Organization & My Role -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-white/[0.03] border border-white/5">
                     <div>
                         <span class="text-xs uppercase tracking-wider text-slate-400 block">Organization</span>
@@ -499,13 +500,45 @@
                     </div>
                 </div>
 
+                <!-- YouTube Video Showcase -->
+                <div id="modal-video-wrapper" class="hidden">
+                    <h4 class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2.5">Video Showcase</h4>
+                    <div class="aspect-video w-full rounded-2xl overflow-hidden bg-obsidian border border-white/10 shadow-lg">
+                        <iframe 
+                            id="modal-video-frame"
+                            class="w-full h-full"
+                            src="" 
+                            title="YouTube video player"
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Design / Event Flyer Preview -->
+                <div id="modal-image-wrapper" class="hidden">
+                    <h4 class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2.5">Design / Event Preview</h4>
+                    <div class="rounded-2xl overflow-hidden bg-obsidian/90 border border-white/10 p-3 flex items-center justify-center">
+                        <img 
+                            id="modal-image" 
+                            src="" 
+                            alt="Project Preview" 
+                            class="w-full max-h-[60vh] object-contain rounded-xl"
+                            onerror="document.getElementById('modal-image-wrapper').classList.add('hidden')"
+                        >
+                    </div>
+                </div>
+
+                <!-- Execution & Impact (Justified & Full Width) -->
                 <div>
                     <h4 class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Execution & Impact</h4>
-                    <p id="modal-description" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    <p id="modal-description" class="text-slate-300 text-sm sm:text-base leading-relaxed text-justify">
                         Description goes here.
                     </p>
                 </div>
 
+                <!-- Tools & Deliverables -->
                 <div>
                     <h4 class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2.5">Tools & Deliverables</h4>
                     <div id="modal-tools" class="flex flex-wrap gap-2">
@@ -762,6 +795,18 @@
             document.getElementById('modal-role').textContent = project.role;
             document.getElementById('modal-description').textContent = project.description;
             document.getElementById('modal-drive-link').href = project.driveUrl;
+
+            // Full Flyer / Photo එක Modal එකේ පෙන්වන කොටස
+            const imageWrapper = document.getElementById('modal-image-wrapper');
+            const modalImage = document.getElementById('modal-image');
+            if (project.image) {
+                modalImage.src = project.image;
+                modalImage.alt = project.title;
+                imageWrapper.classList.remove('hidden');
+            } else {
+                modalImage.src = '';
+                imageWrapper.classList.add('hidden');
+            }
 
             const toolsContainer = document.getElementById('modal-tools');
             toolsContainer.innerHTML = project.tools.map(tool => 
