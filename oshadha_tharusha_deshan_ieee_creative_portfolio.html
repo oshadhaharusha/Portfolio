@@ -530,6 +530,22 @@
                     </div>
                 </div>
 
+                <!-- YouTube Video Preview කොටස -->
+                <div id="modal-video-wrapper" class="hidden">
+                    <h4 class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2.5">Video Showcase</h4>
+                    <div class="aspect-video w-full rounded-2xl overflow-hidden bg-obsidian border border-white/10 shadow-lg">
+                        <iframe 
+                            id="modal-video-frame"
+                            class="w-full h-full"
+                            src="" 
+                            title="YouTube video player"
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
                 <!-- Execution & Impact (Justified & Full Width) -->
                 <div>
                     <h4 class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Execution & Impact</h4>
@@ -591,6 +607,7 @@
                 role: 'Organizing Committee — Public Visibility Team',
                 categories: ['video'],
                 categoryLabel: 'Video Editing',
+                youtubeId: 'HsgFl8b3W1k',
                 gradient: 'from-cyan-600 via-ieeeBlue to-slate-900',
                 icon: 'clapperboard',
                 badgeText: 'Flagship Video',
@@ -606,6 +623,7 @@
                 role: 'Public Visibility Team Member',
                 categories: ['video', 'photography'],
                 categoryLabel: 'Video & Photography',
+                youtubeId: 'P5NLMPUI-EM',
                 gradient: 'from-blue-600 via-indigo-800 to-slate-950',
                 icon: 'zap',
                 badgeText: 'Rapid Turnaround',
@@ -637,6 +655,7 @@
                 role: 'Public & Visibility Volunteer',
                 categories: ['video'],
                 categoryLabel: 'Video Editing',
+                youtubeId: 'uKGqsAWcVFM',
                 gradient: 'from-teal-600 via-ieeeBlue to-slate-900',
                 icon: 'compass',
                 badgeText: 'National Project',
@@ -784,7 +803,7 @@
             lucide.createIcons();
         }
 
-        // Open Project Modal
+// Open Project Modal
         function openModal(project) {
             const banner = document.getElementById('modal-banner');
             banner.className = `h-44 sm:h-52 w-full relative flex items-end p-6 sm:p-8 bg-gradient-to-br ${project.gradient}`;
@@ -796,10 +815,21 @@
             document.getElementById('modal-description').textContent = project.description;
             document.getElementById('modal-drive-link').href = project.driveUrl;
 
-            // Full Flyer / Photo එක Modal එකේ පෙන්වන කොටස
+            // 1. YouTube Video එක තියෙනවා නම් Embed කරන කොටස
+            const videoWrapper = document.getElementById('modal-video-wrapper');
+            const videoFrame = document.getElementById('modal-video-frame');
+            if (project.youtubeId) {
+                videoFrame.src = `https://www.youtube.com/embed/${project.youtubeId}?rel=0`;
+                videoWrapper.classList.remove('hidden');
+            } else {
+                videoFrame.src = '';
+                videoWrapper.classList.add('hidden');
+            }
+
+            // 2. Flyer / Photo එක තියෙනවා නම් පෙන්වන කොටස (Video එකක් නැති වෙලාවට හෝ දෙකම තියෙනවා නම්)
             const imageWrapper = document.getElementById('modal-image-wrapper');
             const modalImage = document.getElementById('modal-image');
-            if (project.image) {
+            if (project.image && !project.youtubeId) {
                 modalImage.src = project.image;
                 modalImage.alt = project.title;
                 imageWrapper.classList.remove('hidden');
@@ -819,8 +849,12 @@
             lucide.createIcons();
         }
 
-        // Close Modal
+        // Close Modal (Video playback නවත්තන්න iframe src එක clear කරනවා)
         function closeModal() {
+            const videoFrame = document.getElementById('modal-video-frame');
+            if (videoFrame) {
+                videoFrame.src = '';
+            }
             modal.classList.add('hidden');
             modal.classList.remove('flex');
             document.body.style.overflow = '';
