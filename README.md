@@ -3,7 +3,7 @@
 Video Editor • Graphic Designer • Event Photographer  
 *IEEE Sri Lanka Section Executive Committee Applicant (Public Visibility & Media)*
 
-### 🌐 [Click Here to View Live Portfolio Website](https://ඔයාගේ-username.github.io/portfolio/)
+### 🌐 [Click Here to View Live Portfolio Website](https://oshadhaharusha.github.io/portfolio/)
 
 ---
 
