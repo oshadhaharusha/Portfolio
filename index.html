@@ -105,6 +105,7 @@
                 <a href="#work" class="hover:text-ieeeCyan transition-colors">Selected Work</a>
                 <a href="#leadership" class="hover:text-ieeeCyan transition-colors">IEEE Leadership</a>
                 <a href="#education" class="hover:text-ieeeCyan transition-colors">Education</a>
+                <a href="#projects" class="hover:text-ieeeCyan transition-colors">GitHub Projects</a>
                 <a href="#skills" class="hover:text-ieeeCyan transition-colors">Toolkit & Workflow</a>
                 <a href="#contact" class="px-4 py-2 rounded-xl bg-ieeeBlue hover:bg-ieeeCyan hover:text-obsidian text-white font-semibold transition-all shadow-md shadow-ieeeBlue/25">
                     ExCom Application
@@ -122,6 +123,7 @@
             <a href="#work" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 font-medium">Selected Work</a>
             <a href="#leadership" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 font-medium">IEEE Leadership</a>
             <a href="#education" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:big-white/5 front-medium">Education</a>
+            <a href="projects" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:big-white/5 font-medium">GitHub Projects</a>
             <a href="#skills" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 font-medium">Toolkit & Workflow</a>
             <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl bg-ieeeBlue text-white font-semibold text-center mt-2">ExCom Application</a>
         </div>
@@ -442,6 +444,114 @@
                         View Certificate <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                     </a>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GitHub / Coding Projects Section -->
+    <section id="projects" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slateDark/40 border-y border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-14">
+                <span class="text-ieeeCyan font-semibold text-sm uppercase tracking-wider">Code & Development</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">GitHub Projects</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl mx-auto">
+                    Personal software tools, hackathon submissions, and cloud-backed applications built with Python, Java, and AWS.
+                </p>
+            </div>
+
+            <!-- 3-Column Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Project Card 1: StrandFlow -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-ieeeBlue/20 border border-ieeeCyan/30 flex items-center justify-center text-ieeeCyan shrink-0">
+                                <i data-lucide="folder-git-2" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-awardGold/15 text-awardGold text-xs font-semibold">
+                                E-commerce Backend Rest API
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">StrandFlow AI Agent</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mt-2">
+                            A high-Performance, asynchronous RESTful API built with FastAPI and Python, designed for scalability and clean backend architecture.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">Python</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">FastAPI</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">Uvicorn(ASGI)</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">OpenAPI(Swagger UI)</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-4 text-xs font-semibold">
+                        <a href="https://github.com/oshadhaharusha/ecommerce-backend-api" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-ieeeCyan hover:underline">
+                            <i data-lucide="github" class="w-4 h-4"></i> Source Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project Card 2: AWS App Deployment -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-ieeeBlue/20 border border-ieeeCyan/30 flex items-center justify-center text-ieeeCyan shrink-0">
+                                <i data-lucide="cloud" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-ieeeCyan/15 text-ieeeCyan text-xs font-semibold">
+                                Cloud App
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">Deploy Your First App on AWS</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mt-2">
+                            Full-stack deployment featuring a static frontend on Amazon S3 connected to a Python FastAPI backend hosted on Amazon EC2.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">Amazon S3</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">Amazon EC2</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">FastAPI</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-4 text-xs font-semibold">
+                        <a href="https://github.com/oshadhaharusha/REPO-NAME" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-ieeeCyan hover:underline">
+                            <i data-lucide="github" class="w-4 h-4"></i> Source Code
+                        </a>
+                        <a href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-white">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Article
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project Card 3: Academic / Coursework -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-ieeeBlue/20 border border-ieeeCyan/30 flex items-center justify-center text-ieeeCyan shrink-0">
+                                <i data-lucide="code-2" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">
+                                Coursework
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">University Lab & Algorithm Repos</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mt-2">
+                            Organized Computer Science practicals, algorithmic problem solutions, and scripts built during my degree at the University of Jaffna.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">Java</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">Python</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">C</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-xs text-slate-300">MATLAB</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-4 text-xs font-semibold">
+                        <a href="https://github.com/oshadhaharusha" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-ieeeCyan hover:underline">
+                            <i data-lucide="github" class="w-4 h-4"></i> View Profile
+                        </a>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
